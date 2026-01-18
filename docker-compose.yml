@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+  # Service Database PostgreSQL
+  postgres:
+    image: postgres:15
+    container_name: school_postgres
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: password123
+      POSTGRES_DB: school_db
+    ports:
+      - '5432:5432'
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    restart: always
+
+  # Service Redis (Buat nyimpen Token QR 5 detik)
+  redis:
+    image: redis:alpine
+    container_name: school_redis
+    ports:
+      - '6379:6379'
+    restart: always
+
+volumes:
+  postgres_data:
