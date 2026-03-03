@@ -54,9 +54,15 @@ export class TeachersService {
 
     const formattedSchedules = schedules.map(s => ({
         id: s.id,
-        subject: s.subject.name,
-        class: s.class.name,
-        time: `${s.startTime} - ${s.endTime}`,
+        startTime: s.startTime, // Kirim aslinya agar frontend bisa olah
+        endTime: s.endTime,
+        // Pastikan 'subject' dan 'class' tetap dikirim sebagai OBJEK agar .name bisa dibaca
+        subject: {
+            name: s.subject.name
+        },
+        class: {
+          name: s.class.name
+        },
         room: "Lab Komputer", 
         status: "active", 
         studentsCount: s.class._count.students
@@ -67,6 +73,7 @@ export class TeachersService {
             totalClasses: totalClassesCount.length,
             totalStudents: 0, 
             hours: totalHours,
+            presentToday: 0 // Tambahkan ini agar dashboard tidak 0/error
         },
         schedules: formattedSchedules
     };
